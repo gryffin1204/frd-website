@@ -1,0 +1,43 @@
+---
+import { buildWhatsAppUrl, getClinic, type Locale } from '../data/clinic';
+import { getSiteStrings } from '../data/navigation';
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const clinic = getClinic(locale);
+const strings = getSiteStrings(locale);
+const whatsappHref = buildWhatsAppUrl(clinic.whatsappDefaultMessage, locale);
+---
+
+<nav
+  aria-label="Quick mobile actions"
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--color-border)] bg-white/98 px-2 py-2 shadow-[0_-4px_16px_rgba(31,47,92,0.08)] md:hidden"
+>
+  <div class="mx-auto grid max-w-md grid-cols-3 gap-2">
+    <a
+      href={`tel:${clinic.phoneTel}`}
+      class="flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--color-clinic-blue)] px-2 py-2 text-xs font-bold text-white"
+    >
+      {strings.callLabel}
+    </a>
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--color-ray-orange)] px-2 py-2 text-xs font-bold text-[var(--color-deep-ink)]"
+    >
+      {strings.whatsappLabel}
+    </a>
+    <a
+      href={clinic.mapsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--color-deep-ink)] bg-[var(--color-mist)] px-2 py-2 text-xs font-bold text-[var(--color-deep-ink)]"
+    >
+      {strings.directionsLabel}
+    </a>
+  </div>
+</nav>

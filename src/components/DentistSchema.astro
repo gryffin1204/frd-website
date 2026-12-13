@@ -1,0 +1,46 @@
+---
+import { getClinic, type Locale } from '../data/clinic';
+
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const clinic = getClinic(locale);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: clinic.name,
+  url: clinic.siteUrl,
+  telephone: clinic.phoneTel,
+  image: `${clinic.siteUrl}/images/og-preview.png`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${clinic.address.street}, ${clinic.address.locality}`,
+    addressLocality: clinic.address.city,
+    addressRegion: clinic.address.state,
+    postalCode: clinic.address.postalCode,
+    addressCountry: clinic.address.country,
+  },
+  openingHoursSpecification: clinic.openingHoursSpecification.map((slot) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: slot.dayOfWeek,
+    opens: slot.opens,
+    closes: slot.closes,
+  })),
+  areaServed: [
+    { '@type': 'Place', name: 'Gole Market, New Delhi' },
+    { '@type': 'Place', name: 'Connaught Place, New Delhi' },
+    { '@type': 'Place', name: 'Central Delhi' },
+  ],
+  medicalSpecialty: ['Dentistry', 'DiagnosticRadiology'],
+  availableService: [
+    { '@type': 'MedicalProcedure', name: 'Dental Consultation and Care' },
+    { '@type': 'DiagnosticProcedure', name: 'OPG Dental X-Ray (Orthopantomogram)' },
+    { '@type': 'DiagnosticProcedure', name: 'CBCT 3D Dental Scan' },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

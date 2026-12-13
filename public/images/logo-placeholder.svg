@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Future Rays Diagnostics and Dentistry placeholder emblem</title>
+  <!-- Tooth silhouette in Tooth blue (#589BBF) with Deep ink (#1F2F5C) contour -->
+  <path
+    d="M27 18c-5.6 0-9.5 4.4-9.5 10.2 0 7.2 3.4 11.4 5.4 19.6.9 4 2.3 7.6 4.7 7.6 2.8 0 3.3-5.8 5.9-9.8 1.1-1.7 2.6-2.8 4.8-2.8 2.1 0 3.7 1.1 4.8 2.8 2.6 4 3.1 9.8 5.9 9.8 2.4 0 3.8-3.6 4.7-7.6 2-8.2 5.4-12.4 5.4-19.6 0-5.8-3.9-10.2-9.5-10.2-3.7 0-6.3 2-8.8 2s-5.1-2-8.8-2Z"
+    fill="#589BBF"
+    stroke="#1F2F5C"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+  <!-- Subtle implant thread lines inside root area -->
+  <path
+    d="M36 47h8M35 51.5h10M36.5 56h7"
+    stroke="#1F2F5C"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <!-- Ray orange (#E89B45) & Ray indigo (#4438A9) diagnostic swooshes -->
+  <path
+    d="M8 46C19 33 38 24 71 22"
+    stroke="#E89B45"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M11 53C23 41 41 33 69 31"
+    stroke="#4438A9"
+    stroke-width="2.8"
+    stroke-linecap="round"
+  />
+</svg>

@@ -1,0 +1,131 @@
+---
+import { getClinic, type Locale } from '../data/clinic';
+
+export interface Props {
+  locale?: Locale;
+  defaultVisitType?: string;
+}
+
+const { locale = 'en', defaultVisitType = 'Dental consultation / check-up' } = Astro.props;
+const clinic = getClinic(locale);
+---
+
+<div
+  class="rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-xs sm:p-8"
+  data-wa-builder
+  data-wa-digits={clinic.whatsappDigits}
+>
+  <h3 class="text-xl font-bold text-[var(--color-deep-ink)]">
+    Request an Appointment via WhatsApp
+  </h3>
+  <p class="mt-2 text-sm text-[var(--color-slate-ink)]">
+    Choose your visit type and preferred timing below to open a prefilled WhatsApp message.
+    <strong>Do not enter medical history or symptoms here</strong>; this page does not store any form data.
+  </p>
+
+  <form class="mt-5 space-y-4" data-wa-form>
+    <div>
+      <label for="wa-name" class="block text-sm font-semibold text-[var(--color-deep-ink)]">
+        Your name (optional)
+      </label>
+      <input
+        id="wa-name"
+        name="patientName"
+        type="text"
+        autocomplete="name"
+        placeholder="e.g. Aarav Sharma"
+        class="mt-1.5 w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-mist)] px-3.5 py-2.5 text-sm text-[var(--color-deep-ink)]"
+      />
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for="wa-service" class="block text-sm font-semibold text-[var(--color-deep-ink)]">
+          Visit or scan type
+        </label>
+        <select
+          id="wa-service"
+          name="service"
+          class="mt-1.5 w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-mist)] px-3.5 py-2.5 text-sm text-[var(--color-deep-ink)]"
+        >
+          <option selected={defaultVisitType === 'Dental consultation / check-up'}>
+            Dental consultation / check-up
+          </option>
+          <option selected={defaultVisitType === 'OPG Scan'}>OPG Scan</option>
+          <option selected={defaultVisitType === 'CBCT 3D Scan'}>CBCT 3D Scan</option>
+          <option selected={defaultVisitType === 'Dentist referral for patient scan'}>
+            Dentist referral for patient scan
+          </option>
+          <option selected={defaultVisitType === 'Dental treatment enquiry'}>
+            Dental treatment enquiry
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label for="wa-time" class="block text-sm font-semibold text-[var(--color-deep-ink)]">
+          Preferred time window
+        </label>
+        <select
+          id="wa-time"
+          name="timeWindow"
+          class="mt-1.5 w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-mist)] px-3.5 py-2.5 text-sm text-[var(--color-deep-ink)]"
+        >
+          <option>Morning (9:00 AM – 1:00 PM)</option>
+          <option>Afternoon (1:00 PM – 4:30 PM)</option>
+          <option>Evening (4:30 PM – 7:00 PM)</option>
+          <option>Sunday (10:00 AM – 6:00 PM)</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="rounded-lg border border-[var(--color-border)] bg-[var(--color-mist)] px-3.5 py-2.5 text-xs text-[var(--color-slate-ink)]">
+      Privacy note: Clicking below opens WhatsApp directly on your device so you can review and send your message. See our{' '}
+      <a href="/privacy-policy/" class="font-semibold text-[var(--color-clinic-blue)] underline">
+        Privacy Policy
+      </a>.
+    </p>
+
+    <div class="flex flex-wrap gap-3 pt-1">
+      <button
+        type="submit"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--color-ray-orange)] px-5 py-2.5 text-sm font-bold text-[var(--color-deep-ink)] transition-colors hover:bg-[var(--color-ray-orange-hover)]"
+      >
+        Open Prefilled WhatsApp Message
+      </button>
+      <a
+        href={`tel:${clinic.phoneTel}`}
+        class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--color-clinic-blue)] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[var(--color-clinic-blue-dark)]"
+      >
+        Call {clinic.phoneDisplay}
+      </a>
+    </div>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll('[data-wa-builder]').forEach((wrapper) => {
+    const form = wrapper.querySelector('[data-wa-form]') as HTMLFormElement | null;
+    const digits = wrapper.getAttribute('data-wa-digits') || '';
+
+    if (!form || !digits) return;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('patientName') || '').trim();
+      const service = String(data.get('service') || 'Appointment').trim();
+      const timeWindow = String(data.get('timeWindow') || '').trim();
+
+      const lines = [
+        'Hello Future Rays Diagnostics and Dentistry,',
+        `I would like to request an appointment for: ${service}.`,
+      ];
+      if (timeWindow) lines.push(`Preferred time: ${timeWindow}.`);
+      if (name) lines.push(`Name: ${name}.`);
+
+      const url = `https://wa.me/${digits}?text=${encodeURIComponent(lines.join(' '))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  });
+</script>

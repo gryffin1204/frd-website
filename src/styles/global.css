@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-tooth-blue: #589BBF;
+  --color-clinic-blue: #2D6A8A;
+  --color-clinic-blue-dark: #22546E;
+  --color-ray-indigo: #4438A9;
+  --color-ray-orange: #E89B45;
+  --color-ray-orange-hover: #DC8C33;
+  --color-deep-ink: #1F2F5C;
+  --color-slate-ink: #3B4C73;
+  --color-mist: #F4F9FC;
+  --color-border-soft: #D8E6F0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--color-deep-ink);
+    background-color: var(--color-white);
+    font-family:
+      "Plus Jakarta Sans",
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    padding-bottom: 4.75rem;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      padding-bottom: 0;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-deep-ink);
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature hero ray arc animation */
+.ray-sweep-path {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 0;
+  animation: raySweepIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes raySweepIn {
+  from {
+    stroke-dashoffset: 1400;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ray-sweep-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildWhatsAppUrl, getClinic } from '../data/clinic';
+import { homeCopy } from '../data/pages/en';
+
+const clinic = getClinic('en');
+const whatsappHref = buildWhatsAppUrl(clinic.whatsappDefaultMessage, 'en');
+---
+
+<BaseLayout title={homeCopy.seo.title} description={homeCopy.seo.description} canonicalPath="/">
+  <!-- Hero Section with signature sweeping ray motif -->
+  <section class="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-20">
+    <!-- Decorative orange & indigo ray arcs -->
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1440 340"
+      fill="none"
+      preserveAspectRatio="none"
+      class="pointer-events-none absolute inset-x-0 top-0 h-56 w-full opacity-90 sm:h-72"
+    >
+      <path
+        d="M-60 250C260 120 680 60 1500 42"
+        stroke="#E89B45"
+        stroke-width="6"
+        stroke-linecap="round"
+        class="ray-sweep-path"
+      />
+      <path
+        d="M-60 286C290 162 710 104 1500 88"
+        stroke="#4438A9"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        class="ray-sweep-path"
+      />
+    </svg>
+
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center rounded-full border border-[var(--color-tooth-blue)] bg-[var(--color-mist)] px-3.5 py-1 text-xs font-bold tracking-wide text-[var(--color-deep-ink)]">
+            {homeCopy.hero.eyebrow}
+          </p>
+
+          <h1 class="mt-4 text-3xl font-bold tracking-tight text-[var(--color-deep-ink)] sm:text-4xl lg:text-5xl">
+            {homeCopy.hero.heading}
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--color-slate-ink)] sm:text-lg">
+            {homeCopy.hero.lead}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[var(--color-ray-orange)] px-5 py-3 text-sm font-bold text-[var(--color-deep-ink)] shadow-xs transition-colors hover:bg-[var(--color-ray-orange-hover)] sm:text-base"
+            >
+              {homeCopy.hero.primaryCta}
+            </a>
+
+            <a
+              href={`tel:${clinic.phoneTel}`}
+              class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[var(--color-clinic-blue)] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[var(--color-clinic-blue-dark)] sm:text-base"
+            >
+              {homeCopy.hero.callCtaPrefix} {clinic.phoneDisplay}
+            </a>
+
+            <a
+              href={clinic.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[var(--color-deep-ink)] bg-white px-4 py-3 text-sm font-bold text-[var(--color-deep-ink)] transition-colors hover:bg-[var(--color-mist)]"
+            >
+              {homeCopy.hero.directionsCta}
+            </a>
+          </div>
+        </div>
+
+        <!-- Two Clear Paths: Dental Care vs Scans -->
+        <div class="lg:col-span-5" aria-labelledby="paths-heading">
+          <h2 id="paths-heading" class="text-sm font-bold tracking-wide text-[var(--color-ray-indigo)] uppercase">
+            {homeCopy.hero.pathsHeading}
+          </h2>
+
+          <div class="mt-3 space-y-4">
+            {
+              homeCopy.hero.paths.map((path, index) => (
+                <article class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-mist)] p-5 transition-colors hover:border-[var(--color-clinic-blue)]">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-xs font-bold text-[var(--color-clinic-blue)]">{path.badge}</p>
+                      <h3 class="mt-1 text-xl font-bold text-[var(--color-deep-ink)]">
+                        {path.title}
+                      </h3>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      class:list={[
+                        'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-white text-sm font-bold text-[var(--color-deep-ink)]',
+                        index === 1 ? 'border-[var(--color-ray-indigo)]/40' : '',
+                      ]}
+                    >
+                      {index === 0 ? '01' : '02'}
+                    </span>
+                  </div>
+
+                  <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-slate-ink)]">
+                    {path.description}
+                  </p>
+
+                  <a
+                    href={path.href}
+                    class="mt-4 inline-flex min-h-[44px] items-center rounded-lg bg-[var(--color-clinic-blue)] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[var(--color-clinic-blue-dark)]"
+                  >
+                    {path.cta} →
+                  </a>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mist Section: Practical Trust & Referrals -->
+  <section class="border-y border-[var(--color-border)] bg-[var(--color-mist)] py-14" aria-labelledby="trust-heading">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="trust-heading" class="text-2xl font-bold text-[var(--color-deep-ink)] sm:text-3xl">
+        {homeCopy.trustBand.heading}
+      </h2>
+
+      <div class="mt-7 grid gap-5 md:grid-cols-3">
+        {
+          homeCopy.trustBand.items.map((item) => (
+            <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <h3 class="text-lg font-bold text-[var(--color-deep-ink)]">{item.label}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--color-slate-ink)]">
+                {item.detail}
+              </p>
+              {item.linkLabel && (
+                <a
+                  href={clinic.googleReviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3 inline-flex items-center text-sm font-bold text-[var(--color-clinic-blue)] underline underline-offset-4 hover:text-[var(--color-deep-ink)]"
+                >
+                  {item.linkLabel} →
+                </a>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- White Section: Hours & Location -->
+  <section class="bg-white py-14" aria-labelledby="visit-heading">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-8 md:grid-cols-12 md:items-start">
+        <div class="md:col-span-7">
+          <h2 id="visit-heading" class="text-2xl font-bold text-[var(--color-deep-ink)] sm:text-3xl">
+            {homeCopy.locationSection.heading}
+          </h2>
+          <p class="mt-3 max-w-xl text-base text-[var(--color-slate-ink)]">
+            {homeCopy.locationSection.subheading}
+          </p>
+
+          <div class="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-mist)] p-6">
+            <h3 class="text-base font-bold text-[var(--color-deep-ink)]">Clinic Address</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--color-deep-ink)]">
+              {clinic.address.street}<br />
+              {clinic.address.marketNote}<br />
+              {clinic.address.locality}, {clinic.address.city} {clinic.address.postalCode}
+            </p>
+
+            <ul class="mt-4 space-y-1.5 text-sm text-[var(--color-slate-ink)]">
+              {clinic.landmarks.map((landmark) => <li>• {landmark}</li>)}
+            </ul>
+
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a
+                href={clinic.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--color-clinic-blue)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--color-clinic-blue-dark)]"
+              >
+                Open in Google Maps
+              </a>
+              <a
+                href="/contact/"
+                class="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--color-deep-ink)] bg-white px-4 py-2 text-sm font-bold text-[var(--color-deep-ink)] hover:bg-[var(--color-mist)]"
+              >
+                Contact &amp; Appointment Form
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-xs">
+            <h3 class="text-lg font-bold text-[var(--color-deep-ink)]">Opening Hours</h3>
+            <dl class="mt-4 space-y-3 text-sm">
+              {
+                clinic.hours.map((row) => (
+                  <div class="flex items-center justify-between gap-4 border-b border-[var(--color-border)] pb-2.5">
+                    <dt class="font-semibold text-[var(--color-deep-ink)]">{row.days}</dt>
+                    <dd class="text-[var(--color-slate-ink)]">{row.hours}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <p class="mt-4 text-xs text-[var(--color-slate-ink)]">
+              Hours and address are listed from public records; please call ahead before travelling on public holidays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

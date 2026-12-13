@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getClinic } from '../data/clinic';
+import { privacyCopy } from '../data/pages/en';
+
+const clinic = getClinic('en');
+---
+
+<BaseLayout
+  title={privacyCopy.seo.title}
+  description={privacyCopy.seo.description}
+  canonicalPath="/privacy-policy/"
+>
+  <section class="bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <p class="text-xs font-bold tracking-wide text-[var(--color-ray-indigo)] uppercase">
+        {privacyCopy.eyebrow}
+      </p>
+      <h1 class="mt-2 text-3xl font-bold text-[var(--color-deep-ink)] sm:text-4xl">
+        {privacyCopy.heading}
+      </h1>
+      <p class="mt-3 text-sm text-[var(--color-slate-ink)]">
+        Last updated: {privacyCopy.lastUpdated}
+      </p>
+
+      <div class="mt-8 space-y-6 text-sm leading-relaxed text-[var(--color-deep-ink)] sm:text-base">
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-deep-ink)]">1. Who we are</h2>
+          <p class="mt-2 text-[var(--color-slate-ink)]">
+            This website is operated for <strong>{clinic.name}</strong>, located at {clinic.address.fullFormatted}.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-deep-ink)]">2. No patient data stored on this website</h2>
+          <p class="mt-2 text-[var(--color-slate-ink)]">
+            This is a static informational website. It does not use a backend database, does not ask for your medical history or clinical symptoms, and does not store form entries on a web server.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-deep-ink)]">3. Appointment requests via WhatsApp &amp; phone</h2>
+          <p class="mt-2 text-[var(--color-slate-ink)]">
+            When you use the appointment request helper on our Contact page, the text is prepared in your browser and opens WhatsApp directly on your device only after you choose to proceed. Any messages, phone calls, or dental records you later share with the clinic via WhatsApp or at reception are used solely to schedule your visit, provide dental care or diagnostic scans, and deliver your reports.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-deep-ink)]">4. Third-party services</h2>
+          <p class="mt-2 text-[var(--color-slate-ink)]">
+            Our site links out to external platforms such as WhatsApp and Google Maps when you tap those buttons. We also host static files on Cloudflare Pages, which may process standard technical connection metadata (such as IP address and security logs) to deliver the site safely.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-deep-ink)]">5. Your rights under India’s DPDP Act, 2023</h2>
+          <p class="mt-2 text-[var(--color-slate-ink)]">
+            In line with the Digital Personal Data Protection Act, 2023, if you share personal contact details with the clinic, you have the right to request access to a summary of your data, ask for corrections or erasure (subject to applicable clinical record-keeping obligations), withdraw consent, and raise a grievance.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-[var(--color-deep-ink)]">6. Privacy &amp; Grievance Contact</h2>
+          <p class="mt-2 text-[var(--color-slate-ink)]">
+            For any privacy question or request, please contact the clinic by phone at{' '}
+            <a href={`tel:${clinic.phoneTel}`} class="font-semibold text-[var(--color-clinic-blue)] underline">
+              {clinic.phoneDisplay}
+            </a>{' '}
+            or at {clinic.grievanceContact}.
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

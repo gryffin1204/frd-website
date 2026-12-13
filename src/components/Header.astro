@@ -1,0 +1,146 @@
+---
+import { buildWhatsAppUrl, getClinic, type Locale } from '../data/clinic';
+import { getSiteStrings } from '../data/navigation';
+
+export interface Props {
+  locale?: Locale;
+  currentPath: string;
+}
+
+const { locale = 'en', currentPath } = Astro.props;
+const clinic = getClinic(locale);
+const strings = getSiteStrings(locale);
+const whatsappHref = buildWhatsAppUrl(clinic.whatsappDefaultMessage, locale);
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      href="/"
+      class="flex items-center gap-3 rounded-lg py-1 pr-2 text-left no-underline"
+      aria-label={`${clinic.name} — Home`}
+    >
+      <img
+        src="/images/logo-placeholder.svg"
+        alt=""
+        width="44"
+        height="44"
+        class="h-11 w-11 shrink-0"
+      />
+      <span class="flex flex-col">
+        <span class="text-base font-bold tracking-tight text-[var(--color-deep-ink)] sm:text-lg">
+          Future Rays
+        </span>
+        <span class="text-xs font-medium text-[var(--color-slate-ink)]">
+          Diagnostics &amp; Dentistry
+        </span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+      {
+        strings.nav.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors',
+                isActive
+                  ? 'bg-[var(--color-mist)] text-[var(--color-ray-indigo)] underline decoration-2 underline-offset-4'
+                  : 'text-[var(--color-deep-ink)] hover:bg-[var(--color-mist)] hover:text-[var(--color-clinic-blue)]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="hidden items-center gap-2.5 md:flex">
+      <a
+        href={`tel:${clinic.phoneTel}`}
+        class="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--color-clinic-blue)] px-3.5 py-2 text-sm font-semibold text-[var(--color-clinic-blue)] transition-colors hover:bg-[var(--color-mist)]"
+      >
+        {clinic.phoneDisplay}
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--color-ray-orange)] px-4 py-2 text-sm font-bold text-[var(--color-deep-ink)] shadow-xs transition-colors hover:bg-[var(--color-ray-orange-hover)]"
+      >
+        {strings.bookCta}
+      </a>
+    </div>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--color-border)] bg-white px-3 text-sm font-semibold text-[var(--color-deep-ink)] md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Open navigation menu"
+    >
+      Menu
+    </button>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="border-t border-[var(--color-border)] bg-white px-4 py-4 md:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      {
+        strings.nav.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'flex min-h-[44px] items-center rounded-lg px-3 py-2 text-base font-semibold',
+                isActive
+                  ? 'bg-[var(--color-mist)] text-[var(--color-ray-indigo)]'
+                  : 'text-[var(--color-deep-ink)] hover:bg-[var(--color-mist)]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--color-ray-orange)] px-4 py-2.5 text-base font-bold text-[var(--color-deep-ink)]"
+      >
+        {strings.bookCta} via WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  if (toggleBtn && drawer) {
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      drawer.hidden = expanded;
+      toggleBtn.textContent = expanded ? 'Menu' : 'Close';
+    });
+  }
+</script>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDentists } from '../data/dentists';
+import { getClinic } from '../data/clinic';
+import { aboutCopy } from '../data/pages/en';
+
+const clinic = getClinic('en');
+const dentists = getDentists('en');
+---
+
+<BaseLayout title={aboutCopy.seo.title} description={aboutCopy.seo.description} canonicalPath="/about/">
+  <section class="bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="text-xs font-bold tracking-wide text-[var(--color-ray-indigo)] uppercase">
+        {aboutCopy.eyebrow}
+      </p>
+      <h1 class="mt-2 max-w-3xl text-3xl font-bold text-[var(--color-deep-ink)] sm:text-4xl">
+        {aboutCopy.heading}
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-slate-ink)] sm:text-lg">
+        {aboutCopy.lead}
+      </p>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {
+          aboutCopy.principles.map((item) => (
+            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-mist)] p-6">
+              <h2 class="text-lg font-bold text-[var(--color-deep-ink)]">{item.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--color-slate-ink)]">{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Dentists & Registration Numbers -->
+  <section class="border-y border-[var(--color-border)] bg-[var(--color-mist)] py-14" aria-labelledby="team-heading">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="team-heading" class="text-2xl font-bold text-[var(--color-deep-ink)] sm:text-3xl">
+        Dentists &amp; Clinical Credentials
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm text-[var(--color-slate-ink)]">
+        Practitioner profiles, degrees, and State Dental Council registration numbers are published strictly upon confirmation by the clinic owner.
+      </p>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {
+          dentists.map((dentist) => (
+            <article class="rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-xs">
+              <div class="flex items-start gap-4">
+                <div
+                  aria-hidden="true"
+                  class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[var(--color-tooth-blue)] bg-[var(--color-mist)] text-xs font-bold text-[var(--color-deep-ink)]"
+                >
+                  Photo
+                </div>
+                <div>
+                  <p class="text-xs font-bold tracking-wide text-[var(--color-clinic-blue)] uppercase">
+                    {dentist.role}
+                  </p>
+                  <h3 class="mt-1 text-lg font-bold text-[var(--color-deep-ink)]">
+                    {dentist.name}
+                  </h3>
+                  <p class="mt-1 text-sm font-medium text-[var(--color-slate-ink)]">
+                    {dentist.qualifications}
+                  </p>
+                  <p class="mt-1 text-xs font-semibold text-[var(--color-ray-indigo)]">
+                    Reg. No.: {dentist.registrationNumber}
+                  </p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-[var(--color-slate-ink)]">
+                {dentist.bio}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinic Photos Placeholder -->
+  <section class="bg-white py-14" aria-labelledby="photos-heading">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="photos-heading" class="text-2xl font-bold text-[var(--color-deep-ink)]">
+        {aboutCopy.photosSection.heading}
+      </h2>
+      <div class="mt-4 rounded-2xl border border-dashed border-[var(--color-tooth-blue)] bg-[var(--color-mist)] p-6 text-sm text-[var(--color-deep-ink)]">
+        <p>{aboutCopy.photosSection.note}</p>
+        <p class="mt-2 text-xs text-[var(--color-slate-ink)]">
+          Public Google listing summary: {clinic.googleRatingDisplay.rating}/5 across {clinic.googleRatingDisplay.reviewCount} reviews ({clinic.googleRatingDisplay.asOf}).{' '}
+          <a
+            href={clinic.googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-[var(--color-clinic-blue)] underline"
+          >
+            View on Google Maps
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

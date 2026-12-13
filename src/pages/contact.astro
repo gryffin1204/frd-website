@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppBookingBuilder from '../components/WhatsAppBookingBuilder.astro';
+import { getClinic } from '../data/clinic';
+import { contactCopy } from '../data/pages/en';
+
+const clinic = getClinic('en');
+---
+
+<BaseLayout title={contactCopy.seo.title} description={contactCopy.seo.description} canonicalPath="/contact/">
+  <section class="bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="text-xs font-bold tracking-wide text-[var(--color-ray-indigo)] uppercase">
+        {contactCopy.eyebrow}
+      </p>
+      <h1 class="mt-2 text-3xl font-bold text-[var(--color-deep-ink)] sm:text-4xl">
+        {contactCopy.heading}
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-slate-ink)] sm:text-lg">
+        {contactCopy.lead}
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--color-border)] bg-[var(--color-mist)] py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <WhatsAppBookingBuilder />
+        </div>
+
+        <div class="space-y-6 lg:col-span-5">
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-xs">
+            <h2 class="text-lg font-bold text-[var(--color-deep-ink)]">Clinic Details</h2>
+            <dl class="mt-4 space-y-4 text-sm">
+              <div>
+                <dt class="font-bold text-[var(--color-deep-ink)]">Address</dt>
+                <dd class="mt-1 text-[var(--color-slate-ink)]">
+                  {clinic.address.street}<br />
+                  {clinic.address.marketNote}<br />
+                  {clinic.address.locality}, {clinic.address.city} {clinic.address.postalCode}
+                </dd>
+              </div>
+              <div>
+                <dt class="font-bold text-[var(--color-deep-ink)]">Phone &amp; WhatsApp</dt>
+                <dd class="mt-1">
+                  <a
+                    href={`tel:${clinic.phoneTel}`}
+                    class="font-bold text-[var(--color-clinic-blue)] underline underline-offset-4"
+                  >
+                    {clinic.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt class="font-bold text-[var(--color-deep-ink)]">Email</dt>
+                <dd class="mt-1 text-[var(--color-slate-ink)]">{clinic.email}</dd>
+              </div>
+              <div>
+                <dt class="font-bold text-[var(--color-deep-ink)]">Opening Hours</dt>
+                <dd class="mt-1 space-y-1 text-[var(--color-slate-ink)]">
+                  {clinic.hours.map((row) => <p>{row.days}: {row.hours}</p>)}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-5">
+              <a
+                href={clinic.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[var(--color-clinic-blue)] px-4 py-2.5 text-sm font-bold text-white hover:bg-[var(--color-clinic-blue-dark)]"
+              >
+                Open Directions in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
