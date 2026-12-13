@@ -78,27 +78,38 @@
   }
 }
 
-/* Signature hero ray arc animation */
-.ray-sweep-path {
-  stroke-dasharray: 1400;
-  stroke-dashoffset: 0;
-  animation: raySweepIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Tactile hover & tap micro-feedback on buttons and service cards */
+.btn-tactile {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
-@keyframes raySweepIn {
-  from {
-    stroke-dashoffset: 1400;
-    opacity: 0.2;
-  }
-  to {
-    stroke-dashoffset: 0;
-    opacity: 1;
+@media (hover: hover) {
+  .btn-tactile:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 16px -6px rgba(31, 47, 92, 0.22);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ray-sweep-path {
-    animation: none;
-    stroke-dashoffset: 0;
+.btn-tactile:active {
+  transform: scale(0.98);
+}
+
+.card-tactile {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  .card-tactile:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-clinic-blue);
+    box-shadow: 0 10px 24px -12px rgba(31, 47, 92, 0.16);
   }
+}
+
+.card-tactile:active {
+  transform: scale(0.992);
 }

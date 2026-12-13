@@ -67,7 +67,7 @@ const renderedTreatments = await Promise.all(
             return (
               <article
                 id={entry.slug}
-                class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-xs"
+                class="card-tactile flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-xs"
               >
                 <div>
                   <div class="flex flex-wrap items-center justify-between gap-2">
@@ -114,13 +114,13 @@ const renderedTreatments = await Promise.all(
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--color-ray-orange)] px-4 py-2 text-xs font-bold text-[var(--color-deep-ink)] hover:bg-[var(--color-ray-orange-hover)]"
+                    class="btn-tactile inline-flex min-h-[44px] items-center rounded-lg bg-[var(--color-ray-orange)] px-4 py-2 text-xs font-bold text-[var(--color-deep-ink)] hover:bg-[var(--color-ray-orange-hover)]"
                   >
                     Ask on WhatsApp
                   </a>
                   <a
                     href={`tel:${clinic.phoneTel}`}
-                    class="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--color-clinic-blue)] px-4 py-2 text-xs font-bold text-[var(--color-clinic-blue)] hover:bg-[var(--color-mist)]"
+                    class="btn-tactile inline-flex min-h-[44px] items-center rounded-lg border border-[var(--color-clinic-blue)] px-4 py-2 text-xs font-bold text-[var(--color-clinic-blue)] hover:bg-[var(--color-mist)]"
                   >
                     Call Clinic
                   </a>

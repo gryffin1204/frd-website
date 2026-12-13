@@ -35,6 +35,7 @@
 | 5. Build | Developer | Done | `astro check` (0 errors/warnings across 22 files) and `astro build` (6 static pages + `sitemap-index.xml` + `og-preview.png`) passed |
 | 6. QA & Accessibility | QA & accessibility | Done | `scripts/qa-audit.mjs` passed and local `astro preview` returned HTTP 200 on all 6 pages and static assets |
 | 7. Deployment & Upkeep | Deployment & upkeep | Done | `docs/DEPLOYMENT.md`, `README.md`, `docs/STAFF_GUIDE.md`, and `docs/MAINTENANCE_GUIDE.md` ready for owner review |
+| 8. Subtle 3D & Animation (`feat/subtle-3d-animation`) | Designer + Developer + QA | Done | Procedural Three.js hero tooth+implant & orbiting rays, Diagnostics scroll X-ray beam, GSAP entrance & arc divider, fallback still images, `docs/LICENCES.md`, Before/After Lighthouse 99–100 |
 
 ## 3. Decisions Log
 

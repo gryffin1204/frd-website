@@ -1,0 +1,59 @@
+---
+export interface Props {
+  alt?: string;
+}
+
+const {
+  alt = '3D illustration of a glossy blue molar crown on a titanium implant screw with orbiting orange and indigo rays',
+} = Astro.props;
+---
+
+<div
+  data-hero-tooth-stage
+  class="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-mist)] shadow-xs"
+  style="touch-action: pan-y;"
+>
+  <picture>
+    <source srcset="/images/hero-tooth-fallback.webp" type="image/webp" />
+    <img
+      src="/images/hero-tooth-fallback.jpg"
+      alt={alt}
+      width="800"
+      height="600"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      data-hero-fallback
+      class="h-full w-full object-cover transition-opacity duration-500"
+    />
+  </picture>
+
+  <canvas
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500"
+  ></canvas>
+
+  <p
+    class="pointer-events-none absolute right-3 bottom-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--color-deep-ink)] shadow-2xs"
+  >
+    3D brand motif
+  </p>
+</div>
+
+<script>
+  import { checkDeviceCapability, scheduleAfterUsable } from '../scripts/deviceGuards';
+
+  const stage = document.querySelector('[data-hero-tooth-stage]') as HTMLElement | null;
+  if (stage) {
+    scheduleAfterUsable(async () => {
+      const capability = checkDeviceCapability();
+      if (!capability.allow3D) return;
+      try {
+        const { mountHeroTooth3D } = await import('../scripts/heroTooth3D');
+        mountHeroTooth3D(stage);
+      } catch {
+        // Still fallback image remains visible
+      }
+    }, 350);
+  }
+</script>

@@ -39,7 +39,14 @@ for (const route of expectedRoutes) {
   }
 }
 
-for (const requiredAsset of ['robots.txt', 'sitemap-index.xml', 'favicon.svg', join('images', 'og-preview.png')]) {
+for (const requiredAsset of [
+  'robots.txt',
+  'sitemap-index.xml',
+  'favicon.svg',
+  join('images', 'og-preview.png'),
+  join('images', 'hero-tooth-fallback.webp'),
+  join('images', 'diagnostics-xray-fallback.webp'),
+]) {
   if (!files.some((f) => f.endsWith(requiredAsset))) {
     errors.push(`Missing static asset: ${requiredAsset}`);
   }
@@ -92,6 +99,14 @@ for (const file of htmlFiles) {
 
   if (!html.includes('tel:+917061343758')) {
     errors.push(`${rel}: missing clinic phone link`);
+  }
+
+  if (rel.includes('diagnostics') && !html.includes('Illustration — not a real')) {
+    errors.push(`${rel}: missing mandatory illustration disclaimer label`);
+  }
+
+  if ((rel === '\\index.html' || rel === '/index.html' || rel.includes('diagnostics')) && !html.includes('touch-action: pan-y')) {
+    errors.push(`${rel}: missing touch-action: pan-y on 3D container`);
   }
 
   // Check for white text paired with tooth-blue (#589BBF) or ray-orange (#E89B45)

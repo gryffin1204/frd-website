@@ -72,5 +72,17 @@ const ogImageUrl = new URL('/images/og-preview.png', clinic.siteUrl).toString();
 
     <Footer locale={locale} />
     <MobileActionBar locale={locale} />
+
+    <script>
+      import { scheduleAfterUsable } from '../scripts/deviceGuards';
+      scheduleAfterUsable(async () => {
+        try {
+          const { initSiteAnimations } = await import('../scripts/animations');
+          initSiteAnimations();
+        } catch {
+          // Non-blocking decorative enhancement
+        }
+      }, 150);
+    </script>
   </body>
 </html>

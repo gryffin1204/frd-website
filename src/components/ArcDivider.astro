@@ -1,0 +1,32 @@
+---
+export interface Props {
+  bgClass?: string;
+}
+
+const { bgClass = 'bg-white' } = Astro.props;
+---
+
+<div class:list={['w-full overflow-hidden py-2', bgClass]} aria-hidden="true">
+  <svg
+    data-arc-divider
+    viewBox="0 0 1440 72"
+    fill="none"
+    preserveAspectRatio="none"
+    class="mx-auto block h-10 w-full max-w-6xl sm:h-14"
+  >
+    <path
+      data-draw-arc
+      d="M24 54 C360 12, 1080 12, 1416 48"
+      stroke="#E89B45"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    />
+    <path
+      data-draw-arc
+      d="M24 62 C380 24, 1060 24, 1416 58"
+      stroke="#4438A9"
+      stroke-width="2.25"
+      stroke-linecap="round"
+    />
+  </svg>
+</div>
