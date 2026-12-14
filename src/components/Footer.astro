@@ -1,5 +1,5 @@
 ---
-import { buildWhatsAppUrl, getClinic, type Locale } from '../data/clinic';
+import { buildWhatsAppUrl, getClinic, withBase, type Locale } from '../data/clinic';
 import { getSiteStrings } from '../data/navigation';
 
 export interface Props {
@@ -64,7 +64,7 @@ const whatsappHref = buildWhatsAppUrl(clinic.whatsappDefaultMessage, locale);
           {
             strings.nav.map((item) => (
               <li>
-                <a href={item.href} class="text-[#DDE9F4] underline-offset-4 hover:text-white hover:underline">
+                <a href={withBase(item.href)} class="text-[#DDE9F4] underline-offset-4 hover:text-white hover:underline">
                   {item.label}
                 </a>
               </li>
@@ -73,7 +73,7 @@ const whatsappHref = buildWhatsAppUrl(clinic.whatsappDefaultMessage, locale);
           {
             strings.legalLinks.map((item) => (
               <li>
-                <a href={item.href} class="text-[#DDE9F4] underline-offset-4 hover:text-white hover:underline">
+                <a href={withBase(item.href)} class="text-[#DDE9F4] underline-offset-4 hover:text-white hover:underline">
                   {item.label}
                 </a>
               </li>

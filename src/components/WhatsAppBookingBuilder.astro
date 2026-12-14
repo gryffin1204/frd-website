@@ -1,5 +1,5 @@
 ---
-import { getClinic, type Locale } from '../data/clinic';
+import { getClinic, withBase, type Locale } from '../data/clinic';
 
 export interface Props {
   locale?: Locale;
@@ -81,7 +81,7 @@ const clinic = getClinic(locale);
 
     <p class="rounded-lg border border-[var(--color-border)] bg-[var(--color-mist)] px-3.5 py-2.5 text-xs text-[var(--color-slate-ink)]">
       Privacy note: Clicking below opens WhatsApp directly on your device so you can review and send your message. See our{' '}
-      <a href="/privacy-policy/" class="font-semibold text-[var(--color-clinic-blue)] underline">
+      <a href={withBase('/privacy-policy/')} class="font-semibold text-[var(--color-clinic-blue)] underline">
         Privacy Policy
       </a>.
     </p>

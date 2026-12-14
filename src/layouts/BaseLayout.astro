@@ -3,7 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import DentistSchema from '../components/DentistSchema.astro';
-import { getClinic, type Locale } from '../data/clinic';
+import { getClinic, withBase, type Locale } from '../data/clinic';
 import { getSiteStrings } from '../data/navigation';
 import '../styles/global.css';
 
@@ -23,8 +23,9 @@ const {
 
 const clinic = getClinic(locale);
 const strings = getSiteStrings(locale);
-const canonicalUrl = new URL(canonicalPath, clinic.siteUrl).toString();
-const ogImageUrl = new URL('/images/og-preview.png', clinic.siteUrl).toString();
+const siteOrigin = Astro.site ? Astro.site.origin : new URL(clinic.siteUrl).origin;
+const canonicalUrl = new URL(withBase(canonicalPath), siteOrigin).toString();
+const ogImageUrl = new URL(withBase('/images/og-preview.png'), siteOrigin).toString();
 ---
 
 <!doctype html>
@@ -35,7 +36,7 @@ const ogImageUrl = new URL('/images/og-preview.png', clinic.siteUrl).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta name="theme-color" content="#2D6A8A" />
 
     <!-- Open Graph -->

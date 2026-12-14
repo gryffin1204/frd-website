@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../data/clinic';
+
 export interface Props {
   alt?: string;
 }
@@ -14,9 +16,9 @@ const {
   style="touch-action: pan-y;"
 >
   <picture>
-    <source srcset="/images/hero-tooth-fallback.webp" type="image/webp" />
+    <source srcset={withBase('/images/hero-tooth-fallback.webp')} type="image/webp" />
     <img
-      src="/images/hero-tooth-fallback.jpg"
+      src={withBase('/images/hero-tooth-fallback.jpg')}
       alt={alt}
       width="800"
       height="600"

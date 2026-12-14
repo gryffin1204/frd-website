@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../data/clinic';
+
 export interface Props {
   title?: string;
 }
@@ -28,9 +30,9 @@ const { title = 'How Dental Imaging Reveals Roots, Bone & Implants' } = Astro.pr
     style="touch-action: pan-y;"
   >
     <picture>
-      <source srcset="/images/diagnostics-xray-fallback.webp" type="image/webp" />
+      <source srcset={withBase('/images/diagnostics-xray-fallback.webp')} type="image/webp" />
       <img
-        src="/images/diagnostics-xray-fallback.jpg"
+        src={withBase('/images/diagnostics-xray-fallback.jpg')}
         alt="Illustration of a vertical orange and indigo light beam sweeping across a blue tooth and titanium implant to reveal an X-ray view of the root and jawbone"
         width="960"
         height="540"

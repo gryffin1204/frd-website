@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { buildWhatsAppUrl, getClinic } from '../data/clinic';
+import { buildWhatsAppUrl, getClinic, withBase } from '../data/clinic';
 import { dentistryCopy } from '../data/pages/en';
 
 const clinic = getClinic('en');
@@ -145,7 +145,7 @@ const renderedTreatments = await Promise.all(
           </p>
         </div>
         <a
-          href={dentistryCopy.referralCallout.href}
+          href={withBase(dentistryCopy.referralCallout.href)}
           class="mt-4 inline-flex min-h-[44px] shrink-0 items-center rounded-xl bg-[var(--color-clinic-blue)] px-5 py-2.5 text-sm font-bold text-white hover:bg-[var(--color-clinic-blue-dark)] sm:mt-0"
         >
           {dentistryCopy.referralCallout.cta} →

@@ -1,5 +1,5 @@
 ---
-import { getClinic, type Locale } from '../data/clinic';
+import { getClinic, withBase, type Locale } from '../data/clinic';
 
 export interface Props {
   locale?: Locale;
@@ -7,14 +7,15 @@ export interface Props {
 
 const { locale = 'en' } = Astro.props;
 const clinic = getClinic(locale);
+const siteOrigin = Astro.site ? Astro.site.origin : new URL(clinic.siteUrl).origin;
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Dentist',
   name: clinic.name,
-  url: clinic.siteUrl,
+  url: new URL(withBase('/'), siteOrigin).toString(),
   telephone: clinic.phoneTel,
-  image: `${clinic.siteUrl}/images/og-preview.png`,
+  image: new URL(withBase('/images/og-preview.png'), siteOrigin).toString(),
   address: {
     '@type': 'PostalAddress',
     streetAddress: `${clinic.address.street}, ${clinic.address.locality}`,

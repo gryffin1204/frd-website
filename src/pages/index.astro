@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroTooth3D from '../components/HeroTooth3D.astro';
 import ArcDivider from '../components/ArcDivider.astro';
-import { buildWhatsAppUrl, getClinic } from '../data/clinic';
+import { buildWhatsAppUrl, getClinic, withBase } from '../data/clinic';
 import { homeCopy } from '../data/pages/en';
 
 const clinic = getClinic('en');
@@ -103,7 +103,7 @@ const whatsappHref = buildWhatsAppUrl(clinic.whatsappDefaultMessage, 'en');
                 </p>
 
                 <a
-                  href={path.href}
+                  href={withBase(path.href)}
                   class="btn-tactile mt-4 inline-flex min-h-[44px] items-center rounded-lg bg-[var(--color-clinic-blue)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--color-clinic-blue-dark)]"
                 >
                   {path.cta} →
@@ -185,7 +185,7 @@ const whatsappHref = buildWhatsAppUrl(clinic.whatsappDefaultMessage, 'en');
                 Open in Google Maps
               </a>
               <a
-                href="/contact/"
+                href={withBase('/contact/')}
                 class="btn-tactile inline-flex min-h-[44px] items-center rounded-lg border border-[var(--color-deep-ink)] bg-white px-4 py-2 text-sm font-bold text-[var(--color-deep-ink)] hover:bg-[var(--color-mist)]"
               >
                 Contact &amp; Appointment Form
